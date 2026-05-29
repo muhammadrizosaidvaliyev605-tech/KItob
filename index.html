@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>My Memory Book ❤️</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  font-family:Arial;
+}
+
+/* BOOK */
+.book{
+  width:520px;
+  height:720px;
+  position:relative;
+  perspective:2000px;
+}
+
+/* PAGE */
+.page{
+  width:100%;
+  height:100%;
+  position:absolute;
+  background:white;
+  border-radius:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  transform-origin:left;
+  backface-visibility:hidden;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* IMAGE */
+.page img{
+  width:100%;
+  height:80%;
+  object-fit:cover;
+}
+
+/* BUTTON */
+button{
+  position:absolute;
+  bottom:20px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+  background:white;
+}
+
+/* HEART */
+.heart{
+  position:absolute;
+  color:red;
+  font-size:20px;
+  animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  100%{transform:translateY(-600px) scale(0.5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+    <div class="page" style="z-index:6; background:none;">
+        <img src="imgs/rasm6.png" style="height:100%; width:100%; object-fit:cover;">
+        <div style="
+          position:absolute;
+          bottom:20px;
+          color:white;
+          font-size:22px;
+          font-weight:bold;
+          text-shadow:0 3px 10px rgba(0,0,0,0.8);
+        ">
+          My Memory Book ❤️
+        </div>
+      </div>
+
+  <div class="page" style="z-index:5">
+    <img src="imgs/rasm1.png">
+    <h3>1-xotira ❤️</h3>
+  </div>
+
+  <div class="page" style="z-index:4">
+    <img src="imgs/rasm2.png">
+    <h3>2-xotira 💕</h3>
+  </div>
+
+  <div class="page" style="z-index:3">
+    <img src="imgs/rasm3.png">
+    <h3>Sening kulging dunyomni yoritadi🌸</h3>
+  </div>
+
+  <div class="page" style="z-index:2">
+    <img src="imgs/rasm4.png">
+    <h3>4-xotira 💖</h3>
+  </div>
+
+  <div class="page" style="z-index:1">
+    <!-- <img src="imgs/rasm5.png"> -->
+    <h3>Final ❤️✨</h3>
+  </div>
+
+</div>
+
+<button onclick="nextPage()">Next ➜</button>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let index = 0;
+
+/* NEXT PAGE FUNCTION */
+function nextPage(){
+  if(index >= pages.length) return;
+
+  gsap.to(pages[index], {
+    duration: 1,
+    rotateY: -180,
+    transformOrigin: "left center",
+    ease: "power2.inOut"
+  });
+
+  spawnHearts();
+  index++;
+}
+
+/* HEARTS */
+function spawnHearts(){
+  for(let i=0;i<8;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    heart.style.top = "80%";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },3000);
+  }
+}
+
+/* INTRO ANIMATION */
+gsap.from(".page",{
+  scale:0.8,
+  opacity:0,
+  duration:1,
+  stagger:0.2
+});
+</script>
+
+</body>
+</html>
